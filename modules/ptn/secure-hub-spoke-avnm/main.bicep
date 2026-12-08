@@ -9,7 +9,7 @@ connectivity configuration, enforces a security admin rule baseline across all
 spokes, and applies organizational-default network security groups and
 diagnostic settings. Composes Azure Verified Modules (AVM) resource modules.
 AUTHOR/S: Marcin Biszczanik
-VERSION: 0.1.0
+VERSION: 0.2.0
 =====================================================*/
 
 targetScope = 'resourceGroup'
