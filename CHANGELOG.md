@@ -8,6 +8,12 @@ aims to follow semantic versioning per module.
 
 ### Changed
 
+- `ptn/secure-hub-spoke-avnm`: `deleteExistingPeering` now defaults to `false`, so
+  applying the connectivity configuration keeps existing classic hub-spoke peerings.
+  Set it to `true` to delete them. This is a breaking change for callers that relied
+  on the old default; the module version is now 0.2.0.
+- Quality CI: the PSRule job installs pinned PSRule 2.9.0 and PSRule.Rules.Azure
+  1.47.0 instead of the latest PSRule.Rules.Azure.
 - Repository tooling: `mise.toml` pins the Bicep CLI (0.49.2) and defines `check` and `check:fast`; the CI Bicep job runs `mise run check` through `tools/check-bicep.sh` instead of installing the latest CLI. Added `AGENTS.md`.
 - `ptn/secure-hub-spoke-avnm` README: refreshed the AVM baseline to September
   2026. `avm/ptn/network/hub-networking` is no longer orphaned; the remaining

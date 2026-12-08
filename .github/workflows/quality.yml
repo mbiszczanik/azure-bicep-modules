@@ -39,12 +39,20 @@ jobs:
           sudo mv bicep /usr/local/bin/bicep
           bicep --version
 
+      # Exact module versions; the ps-rule action installs the latest PSRule.Rules.Azure.
+      - name: Install PSRule for Azure (pinned)
+        shell: pwsh
+        run: |
+          Install-Module -Name PSRule -RequiredVersion 2.9.0 -Repository PSGallery -Scope CurrentUser -Force
+          Install-Module -Name PSRule.Rules.Azure -RequiredVersion 1.47.0 -Repository PSGallery -Scope CurrentUser -Force -SkipPublisherCheck
+          Get-InstalledModule -Name PSRule, PSRule.Rules.Azure | Format-Table Name, Version
+
       - name: Run PSRule for Azure (static analysis, no Azure auth)
-        uses: microsoft/ps-rule@v2.9.0
-        with:
-          modules: PSRule.Rules.Azure
-          option: ps-rule.yaml
-          inputType: repository
+        shell: pwsh
+        run: |
+          Import-Module PSRule -RequiredVersion 2.9.0
+          Import-Module PSRule.Rules.Azure -RequiredVersion 1.47.0
+          Assert-PSRule -InputPath . -Format File -Module PSRule.Rules.Azure -Option ps-rule.yaml
 
   markdownlint:
     name: Markdown lint

@@ -9,7 +9,7 @@ connectivity configuration, enforces a security admin rule baseline across all
 spokes, and applies organizational-default network security groups and
 diagnostic settings. Composes Azure Verified Modules (AVM) resource modules.
 AUTHOR/S: Marcin Biszczanik
-VERSION: 0.1.0
+VERSION: 0.2.0
 =====================================================*/
 
 targetScope = 'resourceGroup'
@@ -51,8 +51,8 @@ param networkManagerScopeAccesses ('Connectivity' | 'SecurityAdmin' | 'Routing')
   'SecurityAdmin'
 ]
 
-@description('Optional. Delete existing classic peerings between hub and spokes when the connectivity configuration is applied.')
-param deleteExistingPeering bool = true
+@description('Optional. Delete existing classic peerings between hub and spokes when the connectivity configuration is applied. Defaults to false so existing peerings are kept.')
+param deleteExistingPeering bool = false
 
 @description('Optional. Organizational-default NSG security rules applied to every spoke (and hub) network security group. Override to change the subnet-level baseline.')
 param defaultNsgSecurityRules securityRuleInputType[] = [
