@@ -51,8 +51,8 @@ param networkManagerScopeAccesses ('Connectivity' | 'SecurityAdmin' | 'Routing')
   'SecurityAdmin'
 ]
 
-@description('Optional. Delete existing classic peerings between hub and spokes when the connectivity configuration is applied.')
-param deleteExistingPeering bool = true
+@description('Optional. Delete existing classic peerings between hub and spokes when the connectivity configuration is applied. Defaults to false so existing peerings are kept.')
+param deleteExistingPeering bool = false
 
 @description('Optional. Organizational-default NSG security rules applied to every spoke (and hub) network security group. Override to change the subnet-level baseline.')
 param defaultNsgSecurityRules securityRuleInputType[] = [

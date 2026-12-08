@@ -93,7 +93,7 @@ and [`examples/multi-env`](./examples/multi-env).
 | `tags` | object | No | Tags applied to all resources. |
 | `hubSubnets` | subnetInputType[] | No | Subnets to create in the hub. Each is associated with the hub NSG. |
 | `networkManagerScopeAccesses` | string[] | No | AVNM features to enable. Defaults to `Connectivity` and `SecurityAdmin`. |
-| `deleteExistingPeering` | bool | No | Delete existing classic peerings when applying the connectivity config. Default `true`. |
+| `deleteExistingPeering` | bool | No | Default `false`: existing classic VNet peerings between the hub and the spokes are kept. `true` deletes those existing peerings when the connectivity configuration is applied. |
 | `defaultNsgSecurityRules` | securityRuleInputType[] | No | Organizational-default NSG rules. Sensible deny baseline by default. |
 | `securityAdminRules` | securityAdminRuleInputType[] | No | Centrally enforced AVNM security admin rules. Sensible deny baseline by default. |
 | `diagnosticsWorkspaceResourceId` | string | No | Log Analytics workspace resource ID for diagnostics. Empty disables diagnostics. |
