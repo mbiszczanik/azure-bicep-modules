@@ -6,7 +6,16 @@ aims to follow semantic versioning per module.
 
 ## [Unreleased]
 
+### Added
+
+- A manual end-to-end workflow (`e2e.yml`, `tools/e2e.sh`, `docs/e2e.md`) for `ptn/secure-hub-spoke-avnm`:
+  deployment stack, Virtual Network Manager commit, spoke-to-hub probe and teardown residue check. Not yet run
+  against Azure.
+
 ### Changed
+
+- The PSRule jobs expand Bicep with the pinned CLI (0.49.2) instead of the latest release; the Azure DevOps
+  reference pipeline pins the same Bicep, PSRule and rule versions.
 
 - `ptn/secure-hub-spoke-avnm`: `deleteExistingPeering` now defaults to `false`, so
   applying the connectivity configuration keeps existing classic hub-spoke peerings.

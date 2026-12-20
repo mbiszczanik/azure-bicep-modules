@@ -8,7 +8,8 @@ Public, AVM-first Bicep library: pattern modules (`modules/ptn`), wrappers (`mod
 
 - `mise install` installs the pinned Bicep CLI (version in `mise.toml`).
 - `mise run check:fast`: build and lint of the two utility modules, seconds, no credentials, no Azure call.
-- `mise run check`: build, build-params and lint of every module (`tools/check-bicep.sh`); CI runs it. It exits non-zero on any failure and when Bicep is missing.
+- `mise run check`: build, build-params and lint of every module (`tools/check-bicep.sh`), then the end-to-end script against a stub `az` (`tools/test_e2e.sh`); CI runs it. It exits non-zero on any failure and when Bicep is missing.
+- `.github/workflows/e2e.yml` deploys billable resources and is dispatched only by the maintainer (`docs/e2e.md`).
 - PSRule for Azure (`ps-rule.yaml`) and Markdown lint run as separate CI jobs in `.github/workflows/quality.yml`.
 
 ## Conventions
