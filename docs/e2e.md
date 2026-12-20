@@ -32,7 +32,7 @@ Azure retail prices (Retail Prices API), North Europe, USD, as of December 2026,
 | Standard static public IPv4, 0.005 per hour | 2 | 0.0100 |
 | Virtual Network Manager, 0.02 per managed virtual network per hour | 2 | 0.0400 |
 | Standard HDD OS disk S4, 1.536 per month | 2 | 0.0042 |
-| **Total** |  | **about 0.08** |
+| **Total** | | **about 0.08** |
 
 A subscription still billed on the older per-subscription meter pays 0.10 per hour for the network manager
 instead of 0.04 (total about 0.14). The job stops after 60 minutes, so one run stays under 0.20 USD when teardown

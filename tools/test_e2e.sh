@@ -14,6 +14,7 @@ case "$call" in
   "group exists"*) if [ -e "$STATE/rg" ]; then echo true; else echo false; fi ;;
   "group create"*) touch "$STATE/rg" ;;
   "group delete"*) [ -n "${STUCK:-}" ] || rm "$STATE/rg" ;;
+  "group show"*"query location"*) echo "${REGION-northeurope}" ;;
   "group show"*) echo "${OWNER-t1}" ;;
   "resource list -g"*) echo e2e-t1-avnm ;;
   "resource list --tag"*) [ -z "${LEFT:-}" ] || echo "$LEFT" ;;
@@ -33,7 +34,7 @@ t() {
   shift 2
   export STATE="$tmp/$name"
   mkdir -p "$STATE"
-  env PATH="$tmp:$PATH" E2E_PAUSE=0 E2E_POLLS=2 "$@" bash tools/e2e.sh "${MODE:-run}" t1 >"$STATE/out" 2>&1
+  env -u E2E_LOCATION PATH="$tmp:$PATH" E2E_PAUSE=0 E2E_POLLS=2 "$@" bash tools/e2e.sh "${MODE:-run}" t1 >"$STATE/out" 2>&1
   local got=$?
   if [ "$got" -ne "$want" ]; then
     echo "FAIL $name: exit $got, wanted $want"
@@ -80,7 +81,9 @@ mkdir -p "$tmp/foreign" && touch "$tmp/foreign/rg"
 MODE=teardown t foreign 1 OWNER=someone-else
 not_called foreign "delete"
 mkdir -p "$tmp/recover" && touch "$tmp/recover/rg"
-MODE=teardown t recover 0
+MODE=teardown t recover 0 REGION=westeurope
 called recover "group delete"
+called recover "target-locations westeurope"
+called recover "regions westeurope"
 
 exit "$failed"

@@ -48,6 +48,8 @@ teardown() {
   if [ "$exists" = true ]; then
     owner=$(az group show -n "$rg" --query "tags.e2eRunId" -o tsv | tr -d '\r') || { echo "FAIL cannot read $rg" >&2; return 1; }
     [ "$owner" = "$run_id" ] || { echo "FAIL $rg does not carry $tag: not deleting it" >&2; return 1; }
+    # a recovery run does not know the region of the original run; the resource group does
+    location=$(az group show -n "$rg" --query location -o tsv | tr -d '\r') || { echo "FAIL cannot read $rg" >&2; return 1; }
     nm=$(az resource list -g "$rg" --resource-type Microsoft.Network/networkManagers --query "[0].name" -o tsv | tr -d '\r') || failed=1
     if [ -n "${nm:-}" ]; then
       # a deployed configuration blocks the deletion of its network manager
