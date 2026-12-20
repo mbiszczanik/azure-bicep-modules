@@ -12,8 +12,8 @@ linux-x64 = { asset_pattern = "bicep-linux-x64" }
 windows-x64 = { asset_pattern = "bicep-win-x64.exe" }
 
 [tasks.check]
-description = "Bicep build, build-params and lint for every module, offline"
-run = "bash tools/check-bicep.sh"
+description = "Bicep build, build-params and lint for every module, and the e2e script against a stub az, offline"
+run = ["bash tools/check-bicep.sh", "bash tools/test_e2e.sh"]
 
 [tasks."check:fast"]
 description = "Bicep build and lint of the two utility modules, no credentials, no Azure call"

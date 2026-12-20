@@ -1,0 +1,53 @@
+name: End to end
+
+# Manual only: creates billable Azure resources. Read docs/e2e.md (setup and cost estimate) before the first dispatch.
+on:
+  workflow_dispatch:
+    inputs:
+      location:
+        description: Azure region
+        default: northeurope
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: e2e
+  cancel-in-progress: false
+
+jobs:
+  e2e:
+    name: secure-hub-spoke-avnm
+    runs-on: ubuntu-latest
+    environment: e2e
+    timeout-minutes: 60
+    env:
+      MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+      E2E_LOCATION: ${{ inputs.location }}
+      RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.11.2
+          cache: false
+
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Pin the Azure CLI tooling
+        run: |
+          az config set bicep.use_binary_from_path=true
+          az extension add --name virtual-network-manager --version 3.1.0
+
+      - name: Deploy, activate, probe, tear down
+        run: bash tools/e2e.sh run "$RUN_ID"
+
+      - name: Tear down after a cancelled run
+        if: cancelled()
+        run: bash tools/e2e.sh teardown "$RUN_ID"

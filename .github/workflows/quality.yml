@@ -29,15 +29,22 @@ jobs:
   psrule:
     name: PSRule for Azure
     runs-on: ubuntu-latest
+    env:
+      MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install Bicep CLI
+      # The Bicep CLI pinned in mise.toml, the same one the build job uses.
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.11.2
+          cache: false
+
+      - name: Point PSRule at the pinned Bicep CLI
         run: |
-          curl -sLo bicep https://github.com/Azure/bicep/releases/latest/download/bicep-linux-x64
-          chmod +x bicep
-          sudo mv bicep /usr/local/bin/bicep
-          bicep --version
+          bicep=$(mise which bicep)
+          "$bicep" --version
+          echo "PSRULE_AZURE_BICEP_PATH=$bicep" >> "$GITHUB_ENV"
 
       # Exact module versions; the ps-rule action installs the latest PSRule.Rules.Azure.
       - name: Install PSRule for Azure (pinned)
