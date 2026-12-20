@@ -16,8 +16,9 @@ result are unverified until the first dispatch.
 
 - Use a dedicated test subscription. The network manager's scope is the subscription, and Azure refuses a second
   network manager with the same scope and feature.
-- Create a GitHub environment `e2e`, preferably with a required reviewer, holding `AZURE_CLIENT_ID`,
-  `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID`.
+- Create a GitHub environment `e2e` holding `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID`,
+  with a required reviewer and deployment branches limited to `main`. These two rules are what stops a changed
+  workflow on another branch from signing in to Azure: a condition inside the workflow file could be edited away.
 - Give that workload identity a federated credential for the `e2e` environment of this repository, and
   `Contributor` on the test subscription. A narrower role has not been worked out.
 - Accept the estimate below.
